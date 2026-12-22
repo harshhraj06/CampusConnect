@@ -1,338 +1,150 @@
 .upcomingPage {
   min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at 85% 8%,
-      rgba(181, 145, 48, 0.12),
-      transparent 28rem
-    ),
-    #f7f8f6;
-  color: #17201d;
+  background: #fff;
+  color: #151515;
+  font-family: inherit;
 }
-
+.upcomingPage *, .upcomingPage { box-sizing: border-box; }
+.upcomingPage a { text-decoration: none; color: inherit; }
+.upcomingPage button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  margin: 0;
+  min-height: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.upcomingPage :focus-visible { outline: 3px solid #b77c00; outline-offset: 2px; }
+.upcomingTopbar, .roadmapShowcase {
+  width: min(1280px, 100%);
+  margin: auto;
+  padding-inline: 24px;
+}
 .upcomingTopbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 24px 0;
-  border-bottom: 1px solid #dde1dd;
+  padding-block: 14px;
+  border-bottom: 1px solid #e6e6e6;
 }
-
-.upcomingBrand {
-  display: inline-flex;
-  align-items: center;
+.upcomingTopbar img { display: block; width: min(176px, 40vw); height: auto; }
+.upcomingHome { font-size: 13px; font-weight: 600; }
+.upcomingPage .upcomingHome:hover { text-decoration: underline; }
+.roadmapShowcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 4vw, 56px);
+  padding-block: 80px;
 }
-
-.upcomingBrand img {
-  display: block;
-  width: auto;
-  height: 38px;
-  max-width: 210px;
-  object-fit: contain;
-}
-
-.upcomingHome {
-  border: 1px solid #ced5d0;
-  border-radius: 999px;
-  padding: 10px 16px;
-  color: #26332e;
-  background: rgba(255, 255, 255, 0.78);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    background 180ms ease;
-}
-
-.upcomingHome:hover {
-  transform: translateY(-1px);
-  border-color: #97802f;
-  background: #fff;
-}
-
-.upcomingHero {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 100px 0 86px;
-}
-
-.upcomingEyebrow {
-  color: #73611f;
+.roadmapBadge, .roadmapStats li {
+  display: inline-block;
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-}
-
-.upcomingHero h1 {
-  max-width: 850px;
-  margin: 18px 0;
-  font-size: clamp(44px, 7vw, 86px);
-  line-height: 0.97;
-  letter-spacing: -0.055em;
-  font-weight: 720;
-}
-
-.upcomingHero > p {
-  max-width: 670px;
-  margin: 0;
-  color: #5b6661;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.upcomingStatusRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 36px;
-}
-
-.upcomingStatusRow span {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid #d9dedb;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 9px 13px;
-  color: #3f4b46;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.upcomingStatusRow i {
-  width: 8px;
-  height: 8px;
+  font-weight: 600;
+  padding: 5px 11px;
   border-radius: 999px;
 }
-
-.statusDeveloping {
-  background: #246c4d;
+.roadmapBadge { border: 1px solid #ddd; }
+.roadmapCopy h1 {
+  margin: 24px 0;
+  max-width: 11ch;
+  font-size: clamp(44px, 5vw, 60px);
+  line-height: .95;
+  letter-spacing: -.05em;
+  font-weight: 750;
+  text-wrap: balance;
 }
-
-.statusPlanned {
-  background: #a48119;
-}
-
-.statusExploring {
-  background: #5f6864;
-}
-
-.upcomingSection {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 62px 0;
-  border-top: 1px solid #dde1dd;
-}
-
-.upcomingSectionHeading {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 20px;
-  align-items: start;
-  margin-bottom: 30px;
-}
-
-.upcomingSectionHeading > span {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #cfd5d1;
-  border-radius: 50%;
-  color: #777f7b;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.upcomingSectionHeading p {
-  margin: 0 0 7px;
-  color: #846d1f;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
-.upcomingSectionHeading h2 {
+.roadmapIntro, .roadmapNote, .roadmapAccordion dd {
+  color: #626262;
   margin: 0;
-  font-size: clamp(26px, 4vw, 38px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-}
-
-.upcomingGrid {
-  display: grid;
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.upcomingGridTwo {
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-}
-
-.upcomingCard {
-  min-height: 220px;
-  border: 1px solid #d8ddda;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.76);
-  padding: 26px;
-  box-shadow:
-    0 16px 45px rgba(24, 35, 30, 0.045);
-}
-
-.upcomingCardMark {
-  width: 35px;
-  height: 3px;
-  margin-bottom: 54px;
-  border-radius: 999px;
-  background: #9c7f20;
-}
-
-.upcomingCard h3 {
-  margin: 0 0 10px;
-  color: #19231f;
-  font-size: 19px;
-  letter-spacing: -0.02em;
-}
-
-.upcomingCard p {
-  margin: 0;
-  color: #65706b;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.upcomingNotice {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 30px 0 70px;
-}
-
-.upcomingNotice strong {
-  display: block;
-  margin-bottom: 6px;
-  color: #24312c;
-  font-size: 14px;
-}
-
-.upcomingNotice p {
-  max-width: 650px;
-  margin: 0;
-  color: #737c78;
-  font-size: 13px;
   line-height: 1.6;
 }
-
-@media (max-width: 850px) {
-  .upcomingGrid,
-  .upcomingGridTwo {
-    grid-template-columns: 1fr;
-  }
-
-  .upcomingHero {
-    padding-top: 72px;
-  }
-}
-
-@media (max-width: 560px) {
-  .upcomingTopbar,
-  .upcomingHero,
-  .upcomingSection,
-  .upcomingNotice {
-    width: min(100% - 28px, 1180px);
-  }
-
-  .upcomingTopbar {
-    padding: 16px 0;
-  }
-
-  .upcomingBrand img {
-    max-width: 155px;
-    height: 30px;
-  }
-
-  .upcomingHome {
-    padding: 8px 11px;
-    font-size: 11px;
-  }
-
-  .upcomingHero {
-    padding: 66px 0 60px;
-  }
-
-  .upcomingHero h1 {
-    font-size: 45px;
-  }
-
-  .upcomingHero > p {
-    font-size: 15px;
-  }
-
-  .upcomingSection {
-    padding: 44px 0;
-  }
-
-  .upcomingSectionHeading {
-    grid-template-columns: 36px 1fr;
-    gap: 12px;
-  }
-
-  .upcomingSectionHeading > span {
-    width: 34px;
-    height: 34px;
-  }
-
-  .upcomingCard {
-    min-height: 190px;
-    padding: 22px;
-  }
-
-  .upcomingCardMark {
-    margin-bottom: 40px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .upcomingHome {
-    transition: none;
-  }
-}
-
-.upcomingExamHub {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+.roadmapIntro { font-size: 16px; max-width: 52ch; }
+.roadmapStats, .roadmapLinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.roadmapStats { margin: 24px 0 40px; padding: 0; }
+.roadmapStats li { background: #f3f3f3; }
+.roadmapAccordion > div { border-bottom: 1px solid #e3e3e3; }
+.roadmapAccordion h2 { margin: 0; font-size: 16px; font-weight: 550; }
+.roadmapAccordion button {
+  display: flex;
   align-items: center;
-  gap: 20px;
-  background: white;
-}
-
-.upcomingExamHub .upcomingCardMark {
-  margin-bottom: 20px;
-}
-
-.upcomingExamHub p {
-  max-width: 46ch;
-}
-
-.upcomingExamHub img {
-  display: block;
+  justify-content: space-between;
   width: 100%;
-  max-width: 480px;
-  height: auto;
-  justify-self: center;
+  padding: 17px 0;
+  text-align: left;
 }
-
-@media (max-width: 640px) {
-  .upcomingExamHub {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
+.roadmapAccordion button:hover { text-decoration: underline; }
+.roadmapAccordion [aria-expanded="true"] svg { transform: rotate(180deg); }
+.roadmapAccordion dl { margin: 0; padding-bottom: 18px; font-size: 14px; }
+.roadmapAccordion dt { font-weight: 600; margin: 10px 0 2px; }
+.roadmapLinks { margin-top: 32px; gap: 12px; }
+.roadmapLinks a {
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 20px;
+  text-align: center;
+}
+.roadmapLinks a:first-child, .roadmapTabs button[aria-selected="true"] {
+  color: white;
+  background: #171717;
+  border-color: #171717;
+}
+.roadmapLinks a:hover { box-shadow: 0 2px 8px #0002; }
+.roadmapNote { margin-top: 18px; font-size: 13px; }
+.roadmapMedia {
+  position: relative;
+  height: min(720px, 59vw);
+  align-self: start;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e1e1e1;
+  box-shadow: 0 2px 6px #0000000a;
+}
+.roadmapMedia [role="tabpanel"] { height: 100%; outline-offset: -4px; }
+.roadmapMedia img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.roadmapTabs {
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  background: #ffffffdf;
+  backdrop-filter: blur(12px);
+}
+.roadmapTabs button {
+  padding: 10px clamp(7px, 1.1vw, 16px);
+  font-size: clamp(12px, 1.15vw, 14px);
+  font-weight: 600;
+  border-radius: 8px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.roadmapTabs button[aria-selected="false"]:hover { background: #eee; }
+@media (max-width: 767px) {
+  .roadmapShowcase { grid-template-columns: minmax(0, 1fr); padding-block: 48px; }
+  .roadmapMedia { height: auto; aspect-ratio: 4/5; }
+  .roadmapStats { margin-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .upcomingTopbar, .roadmapShowcase { padding-inline: 16px; }
+  .upcomingHome { font-size: 11px; }
+  .roadmapLinks a { width: 100%; }
+  .roadmapStats { gap: 5px; }
+  .roadmapStats li { font-size: 11px; padding-inline: 7px; }
+  .roadmapTabs { bottom: 10px; gap: 1px; }
+  .roadmapTabs button { font-size: 11px; }
 }
