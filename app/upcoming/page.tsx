@@ -175,6 +175,23 @@ export default function UpcomingPage() {
         </div>
 
         <div className="upcomingGrid">
+          <article className="upcomingCard upcomingExamHub">
+            <div>
+              <div className="upcomingCardMark" aria-hidden="true" />
+              <h3>Exam Hub</h3>
+              <p>
+                See when your next exam is, what to revise and where to
+                find past question papers for each subject.
+              </p>
+            </div>
+            <img
+              src="/exam-hub-doodle.webp"
+              alt=""
+              width={1060}
+              height={424}
+              loading="lazy"
+            />
+          </article>
           {planned.map((feature) => (
             <FeatureCard
               key={feature.title}

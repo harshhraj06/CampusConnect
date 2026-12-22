@@ -304,3 +304,35 @@
     transition: none;
   }
 }
+
+.upcomingExamHub {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  background: white;
+}
+
+.upcomingExamHub .upcomingCardMark {
+  margin-bottom: 20px;
+}
+
+.upcomingExamHub p {
+  max-width: 46ch;
+}
+
+.upcomingExamHub img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  justify-self: center;
+}
+
+@media (max-width: 640px) {
+  .upcomingExamHub {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
