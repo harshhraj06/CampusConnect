@@ -52,7 +52,7 @@ export function createAdminClient() {
  * Validated user session from request
  */
 export interface ValidatedSession {
-  user: { id: string; email?: string }
+  user: { id: string; email?: string; email_confirmed_at?: string | null }
   accessToken: string
   userClient: SupabaseClient
   adminClient: SupabaseClient
@@ -80,6 +80,11 @@ export async function authenticateRequest(
 
   if (userError || !user) {
     return createErrorResponse('Your session is invalid or expired.', 401)
+  }
+
+  // A valid JWT is not sufficient: every protected API requires a confirmed email.
+  if (!user.email_confirmed_at) {
+    return createErrorResponse('Verify your email address before accessing CampusConnect.', 403)
   }
 
   const adminClient = createAdminClient()
