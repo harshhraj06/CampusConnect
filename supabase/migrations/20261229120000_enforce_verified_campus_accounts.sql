@@ -4,6 +4,25 @@
 
 begin;
 
+-- SECURITY DEFINER helper avoids granting authenticated users access to auth.users.
+create or replace function public.is_campus_email_verified(target_user_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+    from auth.users as campus_user
+    where campus_user.id = target_user_id
+      and campus_user.email_confirmed_at is not null
+  );
+$;
+
+revoke all on function public.is_campus_email_verified(uuid) from public, anon;
+grant execute on function public.is_campus_email_verified(uuid) to authenticated;
+
 -- A role is only considered active when the matching Supabase Auth user has
 -- completed email verification.
 create or replace function public.current_campus_role()
@@ -93,12 +112,7 @@ on public.profiles
 for select
 to authenticated
 using (
-  exists (
-    select 1
-    from auth.users as campus_user
-    where campus_user.id = profiles.id
-      and campus_user.email_confirmed_at is not null
-  )
+  (select public.is_campus_email_verified(profiles.id))
   and (
     (select auth.uid()) = id
     or (select public.current_campus_role()) in ('Faculty', 'Placement Cell', 'Main Admin')
